@@ -1,0 +1,6 @@
+Stage,Rows removed,Rows remaining
+"Raw ads",0,89956
+"Drop 'Call for price' / missing target",1407,88549
+"Drop non-positive prices",0,88549
+"Drop implausible prices (< PKR 1 lakh or > PKR 10 crore)",12,88537
+"Drop duplicate listings (same title, year, mileage, price)",3193,85344

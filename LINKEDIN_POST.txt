@@ -1,0 +1,136 @@
+============================================================
+LINKEDIN POST
+Copy the text between COPY START and COPY END.
+Suggested: post it natively, then put the GitHub link in the
+first comment. External links in the body reduce reach.
+============================================================
+
+--- COPY START ---
+
+What actually decides a used car's price in Pakistan?
+
+I trained 13 machine-learning models on 89,956 PakWheels ads to find out.
+
+Short answer: a Random Forest predicts unseen asking prices with a median error of PKR 111,116 and explains 89.3% of the variation (R² = 0.893).
+
+The dataset was messier than it looks:
+• prices written as "PKR 16.5 lacs", "crore", and "Call for price"
+• mileage and engine size stored as text
+• 3,193 repeated listings
+• EV battery sizes in kWh mixed into engine cc
+• a constant "assembly" column
+
+After cleaning: 85,344 ads.
+
+What moved the needle:
+• parsed make, model, and variant from the ad title
+• built car_age at ad time and km_per_year
+• turned car features into counts and binary flags
+• added description keywords (genuine, first owner, accident-free)
+• split location into city and province
+
+The models: 13 regressors — linear, Ridge, Lasso, Elastic Net, Decision Tree, Random Forest, Extra Trees, Gradient Boosting, Hist Gradient Boosting, AdaBoost, KNN, MLP, and a median baseline. SVM was excluded by the brief.
+
+The winner: Random Forest
+• MAE: PKR 279,886
+• RMSE: PKR 1.30M
+• R²: 0.893
+• MAPE: 10.5%
+• Median absolute error: PKR 111,116
+
+The median-price baseline scores an MAE of PKR 1.84M. The model cuts that by 85%.
+
+The surprise was cross-validation:
+• Random Forest: PKR 1.355M ± 0.101M
+• Hist Gradient Boosting: PKR 1.345M ± 0.109M
+
+A 0.7% gap — smaller than the fold-to-fold noise. A holdout set and cross-validation answer different questions.
+
+3 lessons:
+1. Cleaning beat tuning. Removing duplicate listings dropped R² from about 0.95 to 0.89. The lower number is the honest one.
+2. RMSE and MAE tell different stories. A PKR 200K error is huge on a 10-lakh Alto but small on a 3-crore Land Cruiser.
+3. These are asking prices, not sale prices. A car is worth what a buyer pays, not what a seller hopes for.
+
+If you are building a data science portfolio, build the whole pipeline. Cleaning, evaluation, and error analysis taught me more than hyperparameter tuning.
+
+Which would improve a valuation model most: photos, accident history, service records, or ownership count?
+
+#DataScience #MachineLearning #Python #Pakistan #Regression #RandomForest #scikitLearn #UsedCarPricePrediction
+
+--- COPY END ---
+
+Post length: about 2,400 characters (LinkedIn's limit is 3,000).
+The first two lines are about 120 characters, so they stay
+visible before the "see more" cut.
+
+Suggested image: figures/06_model_comparison.png (landscape).
+Alternative: figures/07_actual_vs_predicted_and_residuals.png.
+The methodology diagram is very tall and will be cropped in feed.
+
+Suggested first comment:
+"Full notebook, 2-page report, methodology diagram, and saved
+model: <your GitHub URL>"
+
+
+============================================================
+GITHUB REPOSITORY
+============================================================
+
+Repository name:
+used-car-price-prediction-pakistan
+
+Display title:
+Used Car Price Prediction in Pakistan — 13-Model ML Regression Study
+
+Short description (for the GitHub "About" box):
+End-to-end machine-learning regression on 89,956 PakWheels ads. Cleans messy listing data, engineers 60+ features, compares 13 models, and predicts used-car asking prices in Pakistan with a Random Forest (R² 0.893, median error PKR 111K). Includes notebook, 2-page report, methodology diagram, and saved model.
+
+Topics:
+machine-learning, data-science, regression, random-forest, scikit-learn, python, pandas, used-cars, pakistan, pakwheels, price-prediction, jupyter-notebook, eda, feature-engineering, model-evaluation
+
+Pinned repo description (shorter alternative):
+Predicting used-car asking prices in Pakistan with 13 regression models. Random Forest: R² 0.893, median error PKR 111K. Full notebook, report, and methodology diagram.
+
+
+============================================================
+WHY THIS POST IS SEO + AEO OPTIMIZED
+============================================================
+
+SEO (search discovery)
+- Primary keyword "used car price prediction" appears in the
+  hashtags; "used car", "Pakistan", "PakWheels", "Random Forest",
+  and "machine learning" appear in the first three lines.
+- Entity names (PakWheels, Random Forest, scikit-learn) help
+  LinkedIn and search engines classify the topic.
+- Specific numbers (89,956 ads, PKR 111,116, R² 0.893) make the
+  post quotable and distinguishable from generic advice posts.
+- Eight hashtags mix broad (#DataScience, #MachineLearning) with
+  niche (#UsedCarPricePrediction, #Pakistan) so the post can rank
+  in both feeds.
+
+AEO (answer-engine optimization)
+- The first line is a natural-language question, and the third
+  line is a direct, self-contained answer. That "question →
+  short answer → evidence" pattern is what AI answer engines
+  extract.
+- Every claim is followed by a number or a named method, which
+  makes the post easy to cite.
+- The three lessons are short, numbered, and standalone, so they
+  can be quoted without the rest of the post.
+
+Engagement
+- The hook is a question with a concrete dataset behind it.
+- Short paragraphs and bullets keep the "see more" click rate up.
+- The ending asks a four-option question, which is easy to answer
+  in one word and invites comments.
+- No external link in the body; the repo goes in the first
+  comment, which avoids the usual reach penalty.
+
+AEO extras
+- Add the same "short answer" sentence as the first line of your
+  first comment, followed by the GitHub link.
+- Add alt text to the image: "Bar chart comparing holdout RMSE
+  and MAE for 13 regression models; Random Forest is best."
+- If you publish the project as a GitHub Pages write-up, use the
+  title "Used Car Price Prediction in Pakistan: 13-Model
+  Comparison" and the same short answer in the meta description.
